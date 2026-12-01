@@ -29,6 +29,47 @@ For SOEN 287 Q 2262 - Fall 2026 - Dr. Yuhong Yan
 - Persistence using JSON documents
 - JWT-based authentication
 
+## Setup and running locally
+
+### Requirements
+- Git
+- Node.js
+- npm
+
+### Instructions
+1. Clone the repository:
+    ```bash
+    git clone https://github.com/chloeco1es/SOEN287.git
+    ```
+2. Go into the folder:
+    ```bash
+    cd SOEN287
+    ```
+3. Install dependencies:
+    ```bash
+    npm install
+    ```
+4. Create your `.env` file by copying the example:
+    ```bash
+    cp .env.example .env
+    ```
+
+    Open `.env` and replace `JWT_SECRET` with a long random string. You can generate one with:
+    ```bash
+    node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+    ```
+5. Start the server:
+    ```bash
+    npm start
+    ```
+    Or, to restart automatically when you change a file:
+    ```bash
+    npm run dev
+    ```
+6. Open <http://localhost:3000> in your browser, register an account, and log in.
+
+The `data/` folder is created automatically the first time someone registers. It's listed in `.gitignore`, so user data is never committed.
+
 ## Credits
 
 **Colour palette:** [Carolyn Cochrane](https://carolyncochrane.com/blogs/nature-photography-blog/62500675-new-color-schemes-free-palette-guide)
