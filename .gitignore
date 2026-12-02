@@ -1,6 +1,7 @@
 # Course documents (submitted separately)
 Project Pitch.pdf
 Project Proposal.pdf
+architecture-diagram.png
 
 # Dependencies (reinstall anytime with: npm install)
 node_modules/
