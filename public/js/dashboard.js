@@ -5,6 +5,8 @@ const listError = document.querySelector('#list-error');
 const doneTodayCount = document.querySelector('#done-today');
 const tasksLeftCount = document.querySelector('#tasks-left');
 const listOptions = document.querySelector('#list-options');
+const currentStreakCount = document.querySelector('#current-streak');
+const bestStreakCount = document.querySelector('#best-streak');
 
 // the user's tasks, as last sent by the server
 let tasks = [];
@@ -96,6 +98,65 @@ function isToday(isoString) {
     return new Date(isoString).toDateString() === new Date().toDateString();
 }
 
+// turn a date into "YYYY-MM-DD" using the user's own time zone
+function dayKey(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return year + '-' + month + '-' + day;
+}
+
+// every day the user checked off at least one task; each day once; oldest first
+function completedDays() {
+    const days = [];
+    for (const task of tasks) {
+        if (task.done && task.completedAt) {
+            const key = dayKey(new Date(task.completedAt));
+            if (!days.includes(key))
+                days.push(key);
+        }
+    }
+    days.sort();
+    return days;
+}
+
+// how many days in a row, ending today, have at least one task done
+// if nothing is done today, count back from yesterday (the streak isn't broken yet!)
+function currentStreak(days) {
+    const day = new Date();
+    if (!days.includes(dayKey(day)))
+        day.setDate(day.getDate() - 1); // go back one day
+    let count = 0;
+    while (days.includes(dayKey(day))) {
+        count++;
+        day.setDate(day.getDate() - 1);
+    }
+    return count;
+}
+
+// the longest run of days in a row, ever
+function bestStreak(days) {
+    let best = 0;
+    let run = 0;
+    let previousKey = null;
+
+    for (const key of days) {
+        // calculate the day before this one
+        const dayBefore = new Date(key + 'T00:00:00');
+        dayBefore.setDate(dayBefore.getDate() - 1);
+
+        if (previousKey === dayKey(dayBefore))
+            run++;
+        else
+            run = 1;
+
+        if (run > best)
+            best = run;
+        previousKey = key;
+    }
+    return best;
+}
+
 // count the tasks and update the numbers at the top of the page
 function renderStats() {
     let doneToday = 0;
@@ -112,6 +173,10 @@ function renderStats() {
 
     doneTodayCount.textContent = doneToday;
     tasksLeftCount.textContent = left;
+
+    const days = completedDays();
+    currentStreakCount.textContent = currentStreak(days);
+    bestStreakCount.textContent = bestStreak(days);
 }
 
 // fill the List suggestions with every list name the user has used, each one once
