@@ -209,6 +209,15 @@ footer {
     font-size: 2rem;
 }
 
+.flame {
+    font-size: 2rem;
+    margin-right: 0.25rem;
+}
+.flame-off {
+    filter: grayscale(1);
+    opacity: 0.4;
+}
+
 /* add and edit forms: one field per line */
 .task-form, .edit-form {
     display: flex;

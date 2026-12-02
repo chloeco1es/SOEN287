@@ -7,6 +7,7 @@ const tasksLeftCount = document.querySelector('#tasks-left');
 const listOptions = document.querySelector('#list-options');
 const currentStreakCount = document.querySelector('#current-streak');
 const bestStreakCount = document.querySelector('#best-streak');
+const flame = document.querySelector('#flame');
 
 // the user's tasks, as last sent by the server
 let tasks = [];
@@ -177,6 +178,7 @@ function renderStats() {
     const days = completedDays();
     currentStreakCount.textContent = currentStreak(days);
     bestStreakCount.textContent = bestStreak(days);
+    flame.classList.toggle('flame-off', doneToday === 0);
 }
 
 // fill the List suggestions with every list name the user has used, each one once
