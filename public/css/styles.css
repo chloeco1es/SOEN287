@@ -209,13 +209,36 @@ footer {
     font-size: 2rem;
 }
 
+.streak-badge {
+    position: relative;
+    width: 100%;
+    text-align: center;
+}
+
+.streak-badge .streak-count {
+    position: absolute;
+    bottom: 0.25rem;
+    left: 50%;
+    transform: translate(-50%);
+    font-size: 2.5rem;
+    line-height: 1;
+    color: white;
+    -webkit-text-stroke: 6px black;
+    paint-order: stroke fill;
+}
+
 .flame {
-    font-size: 2rem;
-    margin-right: 0.25rem;
+    font-size: 5rem;
+    line-height: 1;
 }
 .flame-off {
     filter: grayscale(1);
     opacity: 0.4;
+}
+
+.streak-label {
+    width: 100%;
+    text-align: center;
 }
 
 /* add and edit forms: one field per line */
