@@ -357,11 +357,14 @@ footer {
         text-align: left;
     }
     .card img {
-        flex: 0 0 60%;
+        width: 60%;
         margin-bottom: 0;
     }
     .card:nth-child(even) {
         flex-direction: row-reverse;
+    }
+    .card-text {
+        flex: 1;
     }
 }
 
