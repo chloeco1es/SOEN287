@@ -65,8 +65,8 @@ header {
     text-decoration: none;
     border: none;
     border-radius: 8px;
-    font-weight: 600;
     font: inherit;
+    font-weight: 600;
     cursor: pointer;
 }
 .button:hover {
