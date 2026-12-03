@@ -30,6 +30,12 @@ app.get('/dashboard', requireLogin, (req, res) => {
     res.sendFile(path.join(__dirname, 'views', 'dashboard.html'));
 });
 
+// on Vercel, express.static is ignored, so "/" has nothing to answer it
+// send visitors to the home page instead (locally, express.static answers "/" first, so this never runs)
+app.get('/', (req, res) => {
+    res.redirect('/index.html');
+});
+
 // error handler: any error in a route ends up here instead of crashing the server
 // Express knows this is an error handler because it has 4 parameters
 app.use((err, req, res, next) => {
