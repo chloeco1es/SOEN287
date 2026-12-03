@@ -26,6 +26,15 @@
                 <!-- right column on wide screens, top of the page on phones -->
                 <div class="sidebar">
                     <!-- progress numbers; dashboard.js fills these in -->
+                    <section class="panel stats">
+                        <h2>Streak</h2>
+                        <div class="streak-badge">
+                            <span id="flame" class="flame" aria-hidden="true">&#x1F525;</span>
+                            <strong id="current-streak" class="streak-count">0</strong>
+                        </div>
+                        <p class="streak-label">days in a row</p>
+                        <p><strong id="best-streak">0</strong> best</p>
+                    </section>
                     <section class="panel stats" aria-live="polite">
                         <h2>Today</h2>
                         <p><strong id="done-today">0</strong> checked off today</p>
