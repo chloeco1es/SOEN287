@@ -43,9 +43,14 @@ app.use((err, req, res, next) => {
     res.status(500).json({errors: [{message: 'Something went wrong. Please try again.'}]});
 });
 
-// use the port from .env if there is one, otherwise 3000
-const PORT = process.env.PORT || 3000;
+// on Vercel, Vercel starts the server itself, so only call listen() when running on my own computer
+if (!process.env.VERCEL) {
+    // use the port from .env if there is one, otherwise 3000
+    const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
-});
+    app.listen(PORT, () => {
+        console.log(`Server running at http://localhost:${PORT}`);
+    });
+}
+
+module.exports = app;
